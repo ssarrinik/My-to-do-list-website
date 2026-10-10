@@ -1,4 +1,5 @@
- <div class="col-2 vh-100">
+{% macro sidebar(active) %}
+<div class="col-2 vh-100">
     <div class="sidebar d-flex flex-column flex-shrink-0 p-3 h-100">
         <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
             <svg class="bi pe-none me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg>
@@ -7,31 +8,48 @@
         <hr>
         <ul class="nav nav-pills flex-column mb-auto">
             <li class="nav-item">
-                <a href="#" class="nav-link active" aria-current="page">
+                <a href="{{ url_for('home') }}"
+               class="nav-link link-body-emphasis
+                {% if active == 'Home' %}
+                    active
+                {% endif %}"
+               aria-current="page">
                     <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#home"></use></svg>
                     Home
                 </a>
             </li>
             <li>
-                <a href="#" class="nav-link link-body-emphasis">
+                <a href="{{ url_for('view_tasks') }}" class="nav-link link-body-emphasis
+                    {% if active == 'View Tasks' %}
+                    active
+                {% endif %}">
                     <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#speedometer2"></use></svg>
-                    Dashboard
+                    View Tasks
                 </a>
             </li>
             <li>
-                <a href="#" class="nav-link link-body-emphasis">
+                <a href="#" class="nav-link link-body-emphasis
+                {% if active == 'Notes' %}
+                       active
+                {% endif %}">
                     <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#table"></use></svg>
                     Notes
                 </a>
             </li>
             <li>
-                <a href="#" class="nav-link link-body-emphasis">
+                <a href="#" class="nav-link link-body-emphasis
+                {% if active == 'Products' %}
+                active
+                {% endif %}">
                     <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#grid"></use></svg>
                     Products
                 </a>
             </li>
             <li>
-                <a href="#" class="nav-link link-body-emphasis">
+                <a href="#" class="nav-link link-body-emphasis
+                {% if active == 'Customers' %}
+                    active
+                {% endif %}">
                     <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#people-circle"></use></svg>
                     Customers
                 </a>
@@ -53,3 +71,4 @@
         </div>
     </div>
 </div>
+{% endmacro %}

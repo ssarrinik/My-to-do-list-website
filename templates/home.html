@@ -1,7 +1,10 @@
 {% extends "base.html" %}
+{% from 'sidebar.html' import sidebar %}
 
 {% block sidebar %}
-    {% include "sidebar.html" %}
+    {{ sidebar("Home") }}
 {% endblock %}
 
-{% block content %} {% include "task_form.html" %} {% endblock %}
+{% block content %}
+    {% include "task_form.html" %}
+{% endblock %}
