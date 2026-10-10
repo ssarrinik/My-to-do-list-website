@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+CA+Guides&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple-dark: #6B3F69;
+  --purple-medium: #8D5F8C;
+  --purple-light: #A376A2;
+  --french-skin: #DDC3C3;
+  --bs-primary: #8D5F8C;
+}
+
+.roboto-nav {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.sidebar {
+  background-color: var(--french-skin);
+  border-radius: 0 0 8px 0;
+}
+
+.navbar {
+  background-color: var(--purple-dark);
+  border-radius: 0 0 0 8px;
+  padding-top: 2px;
+  padding-left: 1px;
+}
+
+.sidebar .nav-link.active {
+  background-color: var(--purple-medium);
+}
+
+.content {
+  /* border: solid 1px red; */
+  background-color: var(--french-skin);
+  border-radius: 23px 23px 0px 0px;
+}
+
+.window {
+  background-color: var(--purple-light);
+}
+
+div div h1 {
+  background-color: var(--purple-light);
+  border-radius: 50px 50px 50px 50px;
+}
+
+#makeTask {
+  background-color: var(--purple-medium);
+  border-radius: 25px 25px 25px 25px;
+  height: 50px;
+  width: 20rem;
+  margin-right: 20px;
+}
+
+/* Base state: Transparent background, purple text and border */
+.btn-outline-primary {
+  color: var(--purple-medium) !important;
+  border-color: var(--purple-medium) !important;
+  background-color: transparent !important;
+}
+
+/* Hover & Active states: Purple background, white text */
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active,
+.btn-outline-primary.active {
+  background-color: var(--purple-medium) !important;
+  border-color: var(--purple-medium) !important;
+  color: white !important;
+}
+
+.form-control:focus {
+  box-shadow: none !important;
+  border-color: #ced4da !important; /* Keeps the standard grey border */
+}
+
+.form-button {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  
+}
+
+.form-button:active {
+  background-color: var(--purple-dark);
+}

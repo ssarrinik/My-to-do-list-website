@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
+</head>
+<body class="m-0 p-0 vh-100 overflow-hidden">
+    <div class="row g-0 min-vh-100 p-0">
+        
+        <!-- Sidebar Column -->
+        <div class="col-2 vh-100">
+            <div class="sidebar d-flex flex-column flex-shrink-0 p-3 h-100">
+                <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+                    <svg class="bi pe-none me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg>
+                    <span class="fs-4 pb-2">TODOS</span>
+                </a>
+                <hr>
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" aria-current="page">
+                            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#home"></use></svg>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link link-body-emphasis">
+                            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#speedometer2"></use></svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link link-body-emphasis">
+                            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#table"></use></svg>
+                            Notes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link link-body-emphasis">
+                            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#grid"></use></svg>
+                            Products
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link link-body-emphasis">
+                            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#people-circle"></use></svg>
+                            Customers
+                        </a>
+                    </li>
+                </ul>
+                <hr />
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://github.com/mdo.png" alt="" width="32" height="32" class="rounded-circle me-2" />
+                        <strong>mdo</strong>
+                    </a>
+                    <ul class="dropdown-menu text-small shadow">
+                        <li><a class="dropdown-item" href="#">New project...</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><a class="dropdown-item" href="#">Sign out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Column -->
+        <div class="col-10 vh-100">
+            <div class="row g-0">
+                <nav class="navbar" aria-label="Light offcanvas navbar">
+                    <div class="container-fluid"> 
+                        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbarLight" aria-controls="offcanvasNavbarLight" aria-label="Toggle navigation"> 
+                            <span class="navbar-toggler-icon align-self-right"></span> 
+                        </button> 
+                        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbarLight" aria-labelledby="offcanvasNavbarLightLabel"> 
+                            <div class="offcanvas-header"> 
+                                <h5 class="offcanvas-title" id="offcanvasNavbarLightLabel">Offcanvas</h5> 
+                                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button> 
+                            </div> 
+                            <div class="offcanvas-body"> 
+                                <ul class="navbar-nav justify-content-end flex-grow-1 pe-3"> 
+                                    <li class="nav-item"> <a class="nav-link active" aria-current="page" href="#">Home</a> </li> 
+                                    <li class="nav-item"> <a class="nav-link" href="#">Link</a> </li> 
+                                    <li class="nav-item dropdown"> 
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</a> 
+                                        <ul class="dropdown-menu"> 
+                                            <li><a class="dropdown-item" href="#">Action</a></li> 
+                                            <li><a class="dropdown-item" href="#">Another action</a></li> 
+                                            <li><hr class="dropdown-divider"></li> 
+                                            <li><a class="dropdown-item" href="#">Something else here</a></li> 
+                                        </ul> 
+                                    </li>
+                                </ul> 
+                                <form class="d-flex mt-3" role="search"> 
+                                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"> 
+                                    <button class="btn btn-outline-success" type="submit">Search</button> 
+                                </form> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </nav>
+            </div>
+            <div class="col vh-100 p-2 d-flex flex-column">
+                <div class="g-0 h-100 content d-flex flex-column">
+                    
+                    <div class="row g-0 flex-shrink-0">
+                        <h1 class="d-flex align-items-center justify-content-center text-light m-0 roboto-nav">Make a task</h1>
+                    </div>
+
+                    <!-- <div class="d-flex flex-row justify-content-end g-0 flex-shrink-0 pb-3">
+                        <div class="pt-3">
+                            <button class="text-light align-items-center roboto-nav" id="makeTask">ADD A TASK!</button>
+                        </div>
+                    </div>
+                 -->
+                    <div class="d-flex flex-grow-1 p-4 mb-5">
+                        <div class="d-flex flex-row w-100 window rounded-4">
+                            <div class="d-flex flex-column align-items-start m-5 w-50">
+                                <label for="title">Title </label>
+                                <div class="d-flex flex-row input-group mb-3">
+                                    <input type="text" id="title" class="form-control" name="title" placeholder="Title" aria-label="Enter a title.">
+                                </div>
+                                <label for="description">Description</label>
+                                <div class="d-flex flex-row input-group mb-3">
+                                    <input type="textArea" id="description" name="description" class="form-control" placeholder="Enter a description." aria-label="Put the sceduled hours of the task">
+                                </div>
+                                <label for="toDate">Due Date</label>
+                                <div class="d-flex flex-row input-group mb-3">
+                                    <input type="datetime-local" id="toDate" name="toDate" class="form-control" placeholder="Put the sceduled hours of the task" aria-label="Put the sceduled hours of the task" aria-describedby="button-addon2">
+                                </div>
+
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                                    <label class="form-check-label" for="switchCheckDefault">Is the task completed?</label>
+                                </div>
+
+                                <div class="input-group my-3">
+                                <select class="form-select" id="inputGroupSelect02">
+                                    <option selected>Choose priority...</option>
+                                    <option value="1">Low</option>
+                                    <option value="2">Medium</option>
+                                    <option value="3">High</option>
+                                </select>
+                                <label class="input-group-text" for="inputGroupSelect02">Options</label>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button class="btn form-button" type="button">New Task</button>
+                                </div>
+
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
