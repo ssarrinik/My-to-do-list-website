@@ -34,6 +34,10 @@
                     <label class="input-group-text" for="{{ form.priority.id }}">Options</label>
                 </div>
 
+                <div class="input-group my-3">
+                    {{ form.time(class="form-control", type="time") }}
+                </div>
+
                 <div class="d-grid gap-2">
                     {{ form.submit(class="btn form-button") }}
                 </div>

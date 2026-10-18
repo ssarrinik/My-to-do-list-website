@@ -16,3 +16,4 @@ class Task(db.Model):
   due_date: Mapped[datetime] = mapped_column(DateTime)
   completed: Mapped[bool] = mapped_column(default=False)
   priority: Mapped[int] = mapped_column(Integer)
+  time: Mapped[datetime] = mapped_column(DateTime)

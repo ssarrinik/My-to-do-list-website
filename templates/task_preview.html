@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from 'sidebar.html' import sidebar %}
+
+{% block sidebar %}
+    {{ sidebar("tasks") }}
+{% endblock %}
+
+{% block content %}
+    <div class="g-0 h-100 content d-flex flex-column">
+
+    <div class="row g-0 flex-shrink-0">
+        <h1 class="d-flex align-items-center justify-content-center text-light m-0 roboto-nav">Update a Task</h1>
+    </div>
+
+    <div class="d-flex flex-grow-1 p-4 mb-5">
+        <div class="d-flex flex-row w-100 window rounded-4">
+            <form method="POST" class="d-flex flex-column align-items-start m-5 w-50">
+                {{ form.hidden_tag() }}
+
+                {{ form.title.label }}
+                <div class="d-flex flex-row input-group mb-3">
+                    {{ form.title(class="form-control", placeholder="Enter a title.") }}
+                </div>
+
+                {{ form.description.label }}
+                <div class="d-flex flex-row input-group mb-3">
+                    {{ form.description(class="form-control", placeholder="Enter a description.") }}
+                </div>
+
+                {{ form.due_date.label }}
+                <div class="d-flex flex-row input-group mb-3">
+                    {{ form.due_date(class="form-control", type="datetime-local") }}
+                </div>
+
+                <div class="form-check form-switch">
+                    {{ form.completed(class="form-check-input", role="switch") }}
+                    {{ form.completed.label(class="form-check-label") }}
+                </div>
+
+                <div class="input-group my-3">
+                    {{ form.priority(class="form-select") }}
+                    <label class="input-group-text" for="{{ form.priority.id }}">Options</label>
+                </div>
+
+                {{ form.time.label }}
+                <div class="d-flex flex-row input-group mb-3">
+                    {{ form.time(class="form-control", type="time") }}
+                </div>
+
+                <div class="d-flex col-2 gap-2">
+                    {{ form.submit(class="btn form-button text-light") }}
+                    {{ form.delete(class="btn btn-danger") }}
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

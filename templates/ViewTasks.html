@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% from 'sidebar.html' import sidebar %}
-
+{% from 'task_group.html' import list_tasks %}
 {% block sidebar %}
-    {{ sidebar("View Tasks") }}
+    {{ sidebar("tasks") }}
 {% endblock %}
 
 {% block content %}
     <div class="g-0 h-100 content d-flex flex-column">
 
-        <div class="d-flex flex-grow-1 p-4 mb-5">
+        <div class="d-flex flex-grow-1 p-4">
             <div class="d-flex flex-row w-100 window rounded-4">
-                {% include "task_group.html" %}
+                {{ list_tasks(pagination) }}
             </div>
         </div>
     </div>

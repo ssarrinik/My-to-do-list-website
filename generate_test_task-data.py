@@ -3,7 +3,7 @@ from faker import Faker
 from main import app, db, Task
 
 
-def seed_database(num_records=20):
+def seed_database(num_records=100):
     fake = Faker()
 
     # We use the app context just like when we ran db.create_all()

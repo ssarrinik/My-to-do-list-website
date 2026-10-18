@@ -19,10 +19,10 @@
                 </a>
             </li>
             <li>
-                <a href="{{ url_for('view_tasks') }}" class="nav-link link-body-emphasis
-                    {% if active == 'View Tasks' %}
-                    active
-                {% endif %}">
+                <a href="{{ url_for('tasks') }}" class="nav-link link-body-emphasis
+                    {% if active == 'tasks' %}
+                        active
+                    {% endif %}">
                     <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#speedometer2"></use></svg>
                     View Tasks
                 </a>
