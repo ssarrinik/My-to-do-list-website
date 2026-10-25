@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from 'sidebar.html' import sidebar %}
+{% from 'sidebar.html' import sidebar with context%}
 
 {% block sidebar %}
     {{ sidebar("tasks") }}

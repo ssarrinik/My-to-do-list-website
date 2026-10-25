@@ -1,5 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import BooleanField, StringField, DateTimeField, SelectField, SubmitField, TextAreaField,  TimeField
+from wtforms.fields.simple import PasswordField, EmailField
 from wtforms.validators import DataRequired
 
 class TaskForm(FlaskForm):
@@ -37,3 +38,15 @@ class UpdateTaskForm(FlaskForm):
     submit = SubmitField('Update Task')
     delete = SubmitField('Delete')
     time = DateTimeField("For how much time?", format="%H:%M")
+
+
+class LoginForm(FlaskForm):
+    email = EmailField('Username', [DataRequired()])
+    password = PasswordField('Password', [DataRequired()])
+    login = SubmitField("Login", [DataRequired()])
+
+class RegisterForm(FlaskForm):
+    username = StringField("Username", [DataRequired()])
+    email = EmailField("Email", [DataRequired()])
+    password = PasswordField('Password', [DataRequired()])
+    register = SubmitField("Register", [DataRequired()])
