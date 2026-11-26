@@ -26,6 +26,7 @@ with app.app_context():
 @login_required
 def home():
     form = TaskForm()
+
     if form.validate_on_submit():
         task = Task(
             title=form.title.data,
@@ -89,7 +90,7 @@ def url_has_allowed_host_and_scheme(url, allowed_host):
     parsed = urlparse(url)
     return parsed.netloc == "" or parsed.netloc == allowed_host
 
-@app.route("/login", methods=["GET","POST"])
+@app.route("/", methods=["GET","POST"])
 def login():
     form = LoginForm()
     if form.validate_on_submit():
@@ -125,6 +126,15 @@ def register():
         return redirect(url_for("login"))
     return render_template("Login/register.html", form=form)
 
+
+@app.route('/toggle_task/<int:id>', methods=['POST'])
+@login_required
+def toggle_task(id):
+    task = Task.query.get_or_404(id)
+    task.completed = 0 if task.completed == 1 else 1
+    db.session.commit()
+    page = request.args.get('page', 1, type=int)
+    return redirect(request.referrer or url_for('tasks', page=page))
 
 @app.route("/logout")
 @login_required

@@ -1,7 +1,22 @@
 {% from 'bootstrap5/form.html' import render_form %}
 {% extends "base.html" %}
 
+{% block navbar %}
+{% endblock %}
+
 {% block content %}
-<h1>Register Form</h1>
-{{ render_form(form) }}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Create an Account</h2>
+            <p>Start organizing your tasks today</p>
+        </div>
+
+        {{ render_form(form, button_map={'submit': 'success w-100 mt-2'}) }}
+
+        <div class="auth-footer">
+            Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

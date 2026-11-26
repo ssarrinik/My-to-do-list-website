@@ -1,15 +1,15 @@
 {% macro sidebar(active) %}
-<div class="col-2 vh-100">
+<div class="col-2 vh-100 text-light">
     <div class="sidebar d-flex flex-column flex-shrink-0 p-3 h-100">
         <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
             <svg class="bi pe-none me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg>
-            <span class="fs-4 pb-2">TODOS</span>
+            <span class="fs-4 pb-2 text-light">TODOS</span>
         </a>
         <hr>
-        <ul class="nav nav-pills flex-column mb-auto">
+        <ul class="nav nav-pills flex-column mb-auto text-light">
             <li class="nav-item">
                 <a href="{{ url_for('home') }}"
-               class="nav-link link-body-emphasis
+               class="nav-link text-light
                 {% if active == 'Home' %}
                     active
                 {% endif %}"
@@ -19,7 +19,7 @@
                 </a>
             </li>
             <li>
-                <a href="{{ url_for('tasks') }}" class="nav-link link-body-emphasis
+                <a href="{{ url_for('tasks') }}" class="nav-link text-light
                     {% if active == 'tasks' %}
                         active
                     {% endif %}">
@@ -27,37 +27,19 @@
                     View Tasks
                 </a>
             </li>
-            <li>
-                <a href="#" class="nav-link link-body-emphasis
-                {% if active == 'Notes' %}
-                       active
-                {% endif %}">
-                    <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#table"></use></svg>
-                    Notes
-                </a>
-            </li>
-            <li>
-                <a href="#" class="nav-link link-body-emphasis
-                {% if active == 'Products' %}
-                active
-                {% endif %}">
-                    <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#grid"></use></svg>
-                    Products
-                </a>
-            </li>
-            <li>
-                <a href="#" class="nav-link link-body-emphasis
-                {% if active == 'Customers' %}
-                    active
-                {% endif %}">
-                    <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#people-circle"></use></svg>
-                    Customers
-                </a>
-            </li>
+<!--            <li>-->
+<!--                <a href="#" class="nav-link text-light-->
+<!--                {% if active == 'Notes' %}-->
+<!--                       active-->
+<!--                {% endif %}">-->
+<!--                    <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true"><use xlink:href="#table"></use></svg>-->
+<!--                    Notes-->
+<!--                </a>-->
+<!--            </li>-->
         </ul>
         <hr />
         <div class="dropdown">
-            <a href="#" class="d-flex align-items-center link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-light" data-bs-toggle="dropdown" aria-expanded="false">
                 <img src="" alt="">
                 <strong>{{ current_user.username }}</strong>
             </a>

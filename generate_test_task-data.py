@@ -3,30 +3,25 @@ from faker import Faker
 from main import app, db, Task
 
 
-def seed_database(num_records=100):
+def seed_database(num_records=100, user_id=2):
     fake = Faker()
 
-    # We use the app context just like when we ran db.create_all()
     with app.app_context():
         for _ in range(num_records):
-            # Generate fake data for each column matching your table structure
             new_task = Task(
-                title=fake.sentence(nb_words=4),
-                description=fake.paragraph(nb_sentences=2),
-                due_date=fake.date_time_between(start_date='now', end_date='+30d'),
-                # The image shows 0 for completed, which maps to False in SQLAlchemy
+                title=fake.sentence(nb_words=4)[:100],
+                description=fake.text(max_nb_chars=100),
+                due_date=fake.date_time_between(start_date="now", end_date="+30d"),
                 completed=random.choice([True, False]),
-                # The image shows "low" as a string, so we pick from text options
-                priority=random.choice(["low", "medium", "high"])
+                priority=random.randint(1, 3),  # 1=low, 2=medium, 3=high
+                time=fake.date_time_between(start_date="-30d", end_date="now"),
+                user_id=user_id,
             )
-
-            # Add each task to the database session
             db.session.add(new_task)
 
-        # Commit all the new tasks to the database at once
         db.session.commit()
-        print(f"Successfully added {num_records} fake tasks to the database!")
+        print(f"Successfully added {num_records} fake tasks for user_id={user_id}!")
+
 
 if __name__ == "__main__":
-    seed_database()
-
+    seed_database(num_records=100, user_id=2)

@@ -1,46 +1,106 @@
 {% macro list_tasks(pagination) %}
-<!-- 1. Flex column wrapper to manage height -->
 <div class="d-flex flex-column h-100 w-100">
 
-  <!-- 2. The List Group -->
-  <div class="list-group">
-    {% for item in pagination.items %}
-    <a href="{{ url_for('view_task', id=item.id, page=pagination.page) }}" class="list-group-item list-group-item-action flex-column align-items-start">
-      <div class="d-flex w-100 justify-content-between">
-        <h5 class="mb-1">{{ item.title }}</h5>
-        <small>Due date {{ item.due_date }}</small>
+  <div class="task-list-wrapper">
+
+    <!-- Header Row -->
+    <div class="task-list-header d-flex align-items-center justify-content-between">
+      <span>Task</span>
+      <div class="task-meta d-none d-md-flex">
+        <span class="task-col-priority">Priority</span>
+        <span class="task-col-status">Status</span>
+        <span class="task-col-date">Due Date</span>
       </div>
-      <p class="mb-1">{{ item.description }}</p>
-      <small>priority: {{ item.priority }} || Is the task completed? {% if item.completed == 1 %} Yes {% else %} No {% endif %}</small>
-    </a>
+    </div>
+
+    <!-- Task Rows -->
+    {% for item in pagination.items %}
+      {% set prio = item.priority|lower if item.priority else 'low' %}
+
+      <div class="task-row {% if item.completed == 1 %}is-completed{% endif %}">
+
+        <!-- Independent Toggle Button (Does NOT trigger view_task) -->
+        <form action="{{ url_for('toggle_task', id=item.id, page=pagination.page) }}"
+              method="POST"
+              class="task-toggle-form">
+          {# If you use Flask-WTF CSRF protection, uncomment the line below: #}
+          {# <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"> #}
+          <button type="submit"
+                  class="task-toggle-btn"
+                  aria-label="Toggle task completion"
+                  title="{{ 'Mark as open' if item.completed == 1 else 'Mark as completed' }}">
+            {% if item.completed == 1 %}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="7.5" fill="#2A835F" stroke="#8BBB92" stroke-opacity="0.5"/>
+                <path d="M5 8.2L7 10.2L11.2 6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {% else %}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" stroke="#8BBB92" stroke-opacity="0.65" stroke-width="1.5"/>
+              </svg>
+            {% endif %}
+          </button>
+        </form>
+
+        <!-- Clickable Area for Viewing / Editing the Task -->
+        <a href="{{ url_for('view_task', id=item.id, page=pagination.page) }}"
+           class="task-row-link">
+
+          <div class="overflow-hidden">
+            <div class="task-title text-truncate">{{ item.title }}</div>
+            {% if item.description %}
+              <div class="task-desc text-truncate">{{ item.description }}</div>
+            {% endif %}
+          </div>
+
+          <div class="task-meta">
+            <div class="task-col-priority d-none d-sm-flex">
+              <span class="priority-dot dot-{{ prio }}"></span>
+              <span>{{ prio|capitalize }}</span>
+            </div>
+
+            <div class="task-col-status d-none d-md-block">
+              {% if item.completed == 1 %}
+                <span class="status-tag done">Completed</span>
+              {% else %}
+                <span class="status-tag">Open</span>
+              {% endif %}
+            </div>
+
+            <div class="task-col-date">
+              {{ item.due_date.strftime('%Y-%m-%d %H:%M') if item.due_date.strftime is defined else item.due_date }}
+            </div>
+          </div>
+
+        </a>
+      </div>
+    {% else %}
+      <div class="task-empty text-center py-5 small">
+        No tasks available.
+      </div>
     {% endfor %}
   </div>
 
-  <!-- 3. Pagination with mt-auto to push it to the bottom -->
-  <nav aria-label="Page navigation example" class="mt-auto pt-2 mb-4">
+  <!-- Pagination -->
+  <nav aria-label="Task pagination" class="mt-auto pt-3 mb-4">
     <ul class="pagination justify-content-start mb-0">
-
-      <!-- Previous Button -->
       <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
         <a class="page-link" href="{{ url_for(request.endpoint, page=pagination.prev_num) if pagination.has_prev else '#' }}" tabindex="-1">Previous</a>
       </li>
 
-      <!-- Page Numbers -->
       {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
         {% if page_num %}
           <li class="page-item {% if pagination.page == page_num %}active{% endif %}">
             <a class="page-link" href="{{ url_for(request.endpoint, page=page_num) }}">{{ page_num }}</a>
           </li>
         {% else %}
-          <li class="page-item disabled"><a class="page-link" href="#">&hellip;</a></li>
+          <li class="page-item disabled"><a class="page-link" href="#">…</a></li>
         {% endif %}
       {% endfor %}
 
-      <!-- Next Button -->
       <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
         <a class="page-link" href="{{ url_for(request.endpoint, page=pagination.next_num) if pagination.has_next else '#' }}">Next</a>
       </li>
-
     </ul>
   </nav>
 

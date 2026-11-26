@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% from 'sidebar.html' import sidebar with context%}
 
+{% block bodystyle %}
+body {
+    background-color: white;
+    color: #ffffff;
+    min-height: 100vh;
+}
+{% endblock %}
+
+
 {% block sidebar %}
     {{ sidebar("Home") }}
 {% endblock %}

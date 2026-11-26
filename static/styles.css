@@ -1,16 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Playwrite+CA+Guides&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 body {
-  margin: 0;
-  padding: 0;
+    background-color: #071517;
+    color: #ffffff;
+    min-height: 100vh;
 }
 
+
+
+
 :root {
-  --purple-dark: #6B3F69;
-  --purple-medium: #8D5F8C;
-  --purple-light: #A376A2;
-  --french-skin: #DDC3C3;
-  --bs-primary: #8D5F8C;
+  --purple-dark: #092328;
+  --purple-medium: #12544F;
+  --purple-light: #12544F;
+  --french-skin: #2A835F;
+  --bs-primary: #092328;
+
+  --dark-rgb: 9, 35, 40;
+  --teal-rgb: 18, 84, 79;
+  --emerald-rgb: 42, 131, 95;
+  --sage-rgb: 139, 187, 146;
+
 }
 
 .roboto-nav {
@@ -69,7 +79,7 @@ div div h1 {
 }
 
 /* Hover & Active states: Purple background, white text */
-.btn-outline-primary:hover,
+/* .btn-outline-primary:hover,
 .btn-outline-primary:focus,
 .btn-outline-primary:active,
 .btn-outline-primary.active {
@@ -80,15 +90,359 @@ div div h1 {
 
 .form-control:focus {
   box-shadow: none !important;
-  border-color: #ced4da !important; /* Keeps the standard grey border */
-}
+  border-color: #ced4da !important;
+}*/
+
 
 .form-button {
   background-color: var(--bs-primary);
   border-color: var(--bs-primary);
-  
+
 }
 
 .form-button:active {
   background-color: var(--purple-dark);
+}
+
+.task-list-wrapper {
+  background-color: var(--purple-dark);
+  border: 1px solid rgba(var(--sage-rgb), 0.25);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Column Header Bar */
+.task-list-header {
+  background-color: var(--purple-medium);
+  border-bottom: 1px solid rgba(var(--sage-rgb), 0.22);
+  padding: 10px 18px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sage-light);
+}
+
+/* Individual Task Row */
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  background-color: var(--purple-dark);
+  border-bottom: 1px solid rgba(var(--sage-rgb), 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.task-row:last-child {
+  border-bottom: none;
+}
+
+.task-row:hover {
+  background-color: rgba(var(--teal-rgb), 0.75);
+  color: #ffffff;
+}
+
+/* Task Typography */
+.task-title {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #f3f8f4;
+  line-height: 1.3;
+}
+
+.task-desc {
+  font-size: 0.82rem;
+  color: rgba(var(--sage-rgb), 0.85);
+  margin-top: 2px;
+}
+
+.task-row.is-completed .task-title {
+  color: rgba(var(--sage-rgb), 0.6);
+  text-decoration: line-through;
+}
+
+.task-row.is-completed .task-desc {
+  color: rgba(var(--sage-rgb), 0.45);
+}
+
+/* Fixed-Width Metadata Columns */
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.task-col-priority {
+  width: 90px;
+  font-size: 0.82rem;
+  color: #e6f1e8;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.task-col-status {
+  width: 92px;
+}
+
+.task-col-date {
+  width: 145px;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--sage-light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal Priority Dots */
+.priority-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-high   { background-color: #e05a5a; }
+.dot-medium { background-color: #e0a64b; }
+.dot-low    { background-color: var(--sage-light); }
+
+/* Flat Status Tags */
+.status-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(var(--sage-rgb), 0.3);
+  background-color: var(--purple-medium);
+  color: var(--sage-light);
+}
+
+.status-tag.done {
+  border-color: var(--french-skin);
+  background-color: rgba(var(--emerald-rgb), 0.25);
+  color: #ffffff;
+}
+
+/* Empty State */
+.task-empty {
+  color: var(--sage-light);
+  background-color: var(--purple-dark);
+}
+
+/* Pagination */
+.pagination .page-link {
+  background-color: var(--purple-dark);
+  color: var(--sage-light);
+  border: 1px solid rgba(var(--sage-rgb), 0.25);
+  font-size: 0.85rem;
+  padding: 6px 12px;
+}
+
+.pagination .page-link:hover {
+  background-color: var(--purple-medium);
+  color: #ffffff;
+  border-color: var(--sage-light);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--french-skin);
+  border-color: var(--french-skin);
+  color: #ffffff;
+}
+
+.pagination .page-item.disabled .page-link {
+  background-color: rgba(var(--dark-rgb), 0.6);
+  color: rgba(var(--sage-rgb), 0.4);
+  border-color: rgba(var(--sage-rgb), 0.15);
+}
+
+/* Individual Task Row (now a flex wrapper) */
+.task-row {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--purple-dark);
+  border-bottom: 1px solid rgba(var(--sage-rgb), 0.14);
+  transition: background-color 0.12s ease;
+}
+
+.task-row:last-child {
+  border-bottom: none;
+}
+
+.task-row:hover {
+  background-color: rgba(var(--teal-rgb), 0.75);
+}
+
+/* Toggle Checkbox Form & Button */
+.task-toggle-form {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-left: 18px;
+  flex-shrink: 0;
+}
+
+.task-toggle-btn {
+  background: none;
+  border: none;
+  padding: 6px;
+  margin-left: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.12s ease;
+}
+
+.task-toggle-btn:hover {
+  background-color: rgba(var(--sage-rgb), 0.2);
+}
+
+/* Main Link Area (Title + Metadata) */
+.task-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-grow: 1;
+  min-width: 0;
+  padding: 13px 18px 13px 10px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.task-row-link:hover {
+  color: #ffffff;
+}
+
+.pagination {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.pagination .page-link {
+    background-color: #0e2426; /* matches your dark table rows */
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+.pagination .page-link:hover {
+    background-color: #1f6f5b; /* matches your green accent */
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #2e8b6e;
+    color: #ffffff;
+    border-color: #ffffff;
+    font-weight: bold;
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: #0e2426;
+    color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.pagination {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+
+.auth-wrapper {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    padding: 20px;
+    overflow-y: auto;
+    background: radial-gradient(circle at top, #102e31 0%, #071517 70%);
+}
+
+.auth-card {
+    margin: auto;
+    width: 100%;
+    max-width: 420px;
+    background-color: #102a2d;
+    border: 1px solid #1f6f5b;
+    border-radius: 12px;
+    padding: 32px;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.auth-header h2 {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.auth-header p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.auth-card .form-label,
+.auth-card .form-check-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+.auth-card .form-control {
+    background-color: #133134;
+    border: 1px solid #1f6f5b;
+    color: #ffffff;
+}
+
+.auth-card .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.auth-card .form-control:focus {
+    background-color: #133134;
+    border-color: #2e8b6e;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 110, 0.3);
+}
+
+.auth-card .btn-success {
+    background-color: #2e8b6e;
+    border-color: #2e8b6e;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.auth-card .btn-success:hover {
+    background-color: #247259;
+    border-color: #247259;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-footer a {
+    color: #4cd4a9;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
 }

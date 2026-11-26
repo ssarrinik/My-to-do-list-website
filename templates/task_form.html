@@ -6,12 +6,12 @@
 
     <div class="d-flex flex-grow-1 p-4 mb-5">
         <div class="d-flex flex-row w-100 window rounded-4">
-            <form method="POST" class="d-flex flex-column align-items-start m-5 w-50">
+            <form method="POST" class="d-flex text-light flex-column align-items-start m-5 w-50">
                 {{ form.hidden_tag() }}
 
                 {{ form.title.label }}
                 <div class="d-flex flex-row input-group mb-3">
-                    {{ form.title(class="form-control", placeholder="Enter a title.") }}
+                    {{ form.title(class="form-control ", placeholder="Enter a title.") }}
                 </div>
 
                 {{ form.description.label }}
@@ -33,13 +33,13 @@
                     {{ form.priority(class="form-select") }}
                     <label class="input-group-text" for="{{ form.priority.id }}">Options</label>
                 </div>
-
+                {{ form.time.label }}
                 <div class="input-group my-3">
                     {{ form.time(class="form-control", type="time") }}
                 </div>
 
                 <div class="d-grid gap-2">
-                    {{ form.submit(class="btn form-button") }}
+                    {{ form.submit(class="btn form-button text-light") }}
                 </div>
             </form>
         </div>
